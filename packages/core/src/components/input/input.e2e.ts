@@ -91,4 +91,26 @@ describe('gr-input', () => {
     const hiddenInput = await page.find('input[type="hidden"][name="test"][value="3"]');
     expect(hiddenInput).not.toBeNull();
   });
+
+    it('should use clear-label for the clear button label and icon title', async () => {
+    const page = await newE2EPage();
+    await page.setContent('<gr-input clearable value="1" clear-label="Wis input"></gr-input>');
+    await page.waitForChanges();
+
+    const button = await page.find('gr-input >>> .input-clear');
+    expect(button.getAttribute('aria-label')).toBe('Wis input');
+    const title = await page.find('gr-input >>> .input-clear title');
+    expect(title.textContent).toBe('Wis input');
+  });
+
+  it('should default the clear label to "Clear Circle"', async () => {
+    const page = await newE2EPage();
+    await page.setContent('<gr-input clearable value="1"></gr-input>');
+    await page.waitForChanges();
+
+    const button = await page.find('gr-input >>> .input-clear');
+    expect(button.getAttribute('aria-label')).toBe('Clear Circle');
+    const title = await page.find('gr-input >>> .input-clear title');
+    expect(title.textContent).toBe('Clear Circle');
+  });
 });
