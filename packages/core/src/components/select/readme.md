@@ -2,27 +2,26 @@
 
 <!-- Auto Generated Below -->
 
-
 ## Properties
 
-| Property            | Attribute            | Description                                                                                                                                                                                    | Type                             | Default    |
-| ------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ---------- |
-| `clearable`         | `clearable`          | Set to true to add a clear button when the select is populated.                                                                                                                                | `boolean`                        | `false`    |
-| `disabled`          | `disabled`           | Set to true to disable the select control.                                                                                                                                                     | `boolean`                        | `false`    |
-| `helpText`          | `help-text`          | The select's help text. Alternatively, you can use the help-text slot.                                                                                                                         | `string`                         | `''`       |
-| `hoist`             | `hoist`              | Enable this option to prevent the panel from being clipped when the component is placed inside a container with `overflow: auto\|scroll`.                                                      | `boolean`                        | `false`    |
-| `invalid`           | `invalid`            | Set to true to indicate this field is invalid. Will display the invalid text instead of the help text                                                                                          | `boolean`                        | `false`    |
-| `invalidText`       | `invalid-text`       | The select's invalid text. Alternatively, you can use the invalid-text slot.                                                                                                                   | `string`                         | `''`       |
-| `label`             | `label`              | The select's label. Alternatively, you can use the label slot.                                                                                                                                 | `string`                         | `''`       |
-| `maxTagsVisible`    | `max-tags-visible`   | The maximum number of tags to show when `multiple` is true. After the maximum, "+n" will be shown to indicate the number of additional items that are selected. Set to -1 to remove the limit. | `number`                         | `3`        |
-| `multiple`          | `multiple`           | Set to true to enable multiselect.                                                                                                                                                             | `boolean`                        | `false`    |
-| `name`              | `name`               | The select's name.                                                                                                                                                                             | `string`                         | `''`       |
-| `pill`              | `pill`               | Set to true to draw a pill-style select with rounded edges.                                                                                                                                    | `boolean`                        | `false`    |
-| `placeholder`       | `placeholder`        | The select's placeholder text.                                                                                                                                                                 | `string`                         | `''`       |
-| `requiredIndicator` | `required-indicator` | Set to true to display a required indicator, adds an asterisk to label                                                                                                                         | `boolean`                        | `false`    |
-| `size`              | `size`               | The select's size.                                                                                                                                                                             | `"large" \| "medium" \| "small"` | `'medium'` |
-| `value`             | `value`              | The value of the control. This will be a string or an array depending on `multiple`.                                                                                                           | `string \| string[]`             | `''`       |
-
+| Property            | Attribute            | Description                                                                                                                                                                                    | Type                             | Default          |
+| ------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ---------------- |
+| `clearLabel`        | `clear-label`        | The clear button's accessible label (aria-label). Also used as the SVG title text; the SVG is aria-hidden.                                                                                     | `string`                         | `'Clear Circle'` |
+| `clearable`         | `clearable`          | Set to true to add a clear button when the select is populated.                                                                                                                                | `boolean`                        | `false`          |
+| `disabled`          | `disabled`           | Set to true to disable the select control.                                                                                                                                                     | `boolean`                        | `false`          |
+| `helpText`          | `help-text`          | The select's help text. Alternatively, you can use the help-text slot.                                                                                                                         | `string`                         | `''`             |
+| `hoist`             | `hoist`              | Enable this option to prevent the panel from being clipped when the component is placed inside a container with `overflow: auto\|scroll`.                                                      | `boolean`                        | `false`          |
+| `invalid`           | `invalid`            | Set to true to indicate this field is invalid. Will display the invalid text instead of the help text                                                                                          | `boolean`                        | `false`          |
+| `invalidText`       | `invalid-text`       | The select's invalid text. Alternatively, you can use the invalid-text slot.                                                                                                                   | `string`                         | `''`             |
+| `label`             | `label`              | The select's label. Alternatively, you can use the label slot.                                                                                                                                 | `string`                         | `''`             |
+| `maxTagsVisible`    | `max-tags-visible`   | The maximum number of tags to show when `multiple` is true. After the maximum, "+n" will be shown to indicate the number of additional items that are selected. Set to -1 to remove the limit. | `number`                         | `3`              |
+| `multiple`          | `multiple`           | Set to true to enable multiselect.                                                                                                                                                             | `boolean`                        | `false`          |
+| `name`              | `name`               | The select's name.                                                                                                                                                                             | `string`                         | `''`             |
+| `pill`              | `pill`               | Set to true to draw a pill-style select with rounded edges.                                                                                                                                    | `boolean`                        | `false`          |
+| `placeholder`       | `placeholder`        | The select's placeholder text.                                                                                                                                                                 | `string`                         | `''`             |
+| `requiredIndicator` | `required-indicator` | Set to true to display a required indicator, adds an asterisk to label                                                                                                                         | `boolean`                        | `false`          |
+| `size`              | `size`               | The select's size.                                                                                                                                                                             | `"large" \| "medium" \| "small"` | `'medium'`       |
+| `value`             | `value`              | The value of the control. This will be a string or an array depending on `multiple`.                                                                                                           | `string \| string[]`             | `''`             |
 
 ## Events
 
@@ -31,7 +30,6 @@
 | `gr-blur`   | Emitted when the control loses focus.     | `CustomEvent<void>` |
 | `gr-change` | Emitted when the control's value changes. | `CustomEvent<void>` |
 | `gr-focus`  | Emitted when the control gains focus.     | `CustomEvent<void>` |
-
 
 ## Methods
 
@@ -43,9 +41,6 @@ Sets focus on the select.
 
 Type: `Promise<void>`
 
-
-
-
 ## Slots
 
 | Slot             | Description                                                                                       |
@@ -54,7 +49,6 @@ Type: `Promise<void>`
 | `"help-text"`    | Help text that describes how to use the select. Alternatively, you can use the help-text prop.    |
 | `"invalid-text"` | Invalid text tells a user how to fix the error. Alternatively, you can use the invalid-text prop. |
 | `"label"`        | The select's label. Alternatively, you can use the label prop.                                    |
-
 
 ## CSS Custom Properties
 
@@ -85,7 +79,6 @@ Type: `Promise<void>`
 | `--tags-padding-bottom`            | Bottom padding of the tags                                                                   |
 | `--tags-padding-top`               | Top padding of the tags                                                                      |
 
-
 ## Dependencies
 
 ### Depends on
@@ -95,6 +88,7 @@ Type: `Promise<void>`
 - [gr-menu](../menu)
 
 ### Graph
+
 ```mermaid
 graph TD;
   gr-select --> gr-tag
@@ -105,6 +99,6 @@ graph TD;
   style gr-select fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
-----------------------------------------------
+---
 
-*Built with [StencilJS](https://stenciljs.com/)*
+_Built with [StencilJS](https://stenciljs.com/)_

@@ -90,6 +90,9 @@ export class Select {
   /** Set to true to add a clear button when the select is populated. */
   @Prop() clearable = false;
 
+  /** The clear button's accessible label (aria-label). Also used as the SVG title text; the SVG is aria-hidden. */
+  @Prop() clearLabel = 'Clear Circle';
+
   @Watch('disabled')
   handleDisabledChange() {
     if (this.disabled && this.isOpen) {
@@ -465,11 +468,11 @@ export class Select {
                 class="select-clear"
                 type="button"
                 onClick={this.handleClearClick}
-                aria-label="clear"
+                aria-label={this.clearLabel}
                 tabindex="-1"
               >
                 <svg role="img" aria-hidden="true" viewBox="0 0 512 512">
-                  <title>Close Circle</title>
+                  <title>{this.clearLabel}</title>
                   <path
                     d="M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192 192-86 192-192z"
                     fill="none"

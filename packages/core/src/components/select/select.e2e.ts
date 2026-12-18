@@ -89,4 +89,34 @@ describe('gr-select', () => {
 
     expect(shadowDropdown).toHaveClass('select-pill');
   });
+
+  it('should use clear-label for the clear button label and icon title', async () => {
+    const page = await newE2EPage();
+    await page.setContent(`
+      <gr-select clearable value="1" clear-label="Wis selectie">
+        <gr-menu-item value="1">One</gr-menu-item>
+      </gr-select>
+    `);
+    await page.waitForChanges();
+
+    const button = await page.find('gr-select >>> .select-clear');
+    expect(button.getAttribute('aria-label')).toBe('Wis selectie');
+    const title = await page.find('gr-select >>> .select-clear title');
+    expect(title.textContent).toBe('Wis selectie');
+  });
+
+  it('should default the clear label to "Clear Circle"', async () => {
+    const page = await newE2EPage();
+    await page.setContent(`
+      <gr-select clearable value="1">
+        <gr-menu-item value="1">One</gr-menu-item>
+      </gr-select>
+    `);
+    await page.waitForChanges();
+
+    const button = await page.find('gr-select >>> .select-clear');
+    expect(button.getAttribute('aria-label')).toBe('Clear Circle');
+    const title = await page.find('gr-select >>> .select-clear title');
+    expect(title.textContent).toBe('Clear Circle');
+  });
 });

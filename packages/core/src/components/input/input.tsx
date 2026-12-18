@@ -73,6 +73,9 @@ export class Input {
   /** Set to true to add a clear button when the input is populated. */
   @Prop() clearable = false;
 
+  /** The clear button's accessible label (aria-label). Also used as the SVG title text; the SVG is aria-hidden. */
+  @Prop() clearLabel = 'Clear Circle';
+
   /** The input's inputmode attribute. */
   @Prop() inputmode: 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url';
 
@@ -366,9 +369,15 @@ export class Input {
           />
 
           {this.clearable && (
-            <button class="input-clear" type="button" onClick={this.handleClearClick} tabindex="-1">
+            <button
+              class="input-clear"
+              type="button"
+              onClick={this.handleClearClick}
+              aria-label={this.clearLabel}
+              tabindex="-1"
+            >
               <svg role="img" aria-hidden="true" viewBox="0 0 512 512">
-                <title>Close Circle</title>
+                <title>{this.clearLabel}</title>
                 <path
                   d="M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192 192-86 192-192z"
                   fill="none"
